@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 A Valentine Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Great+Vibes&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+
+
+<style>
+/* ============================
+   ROOT + RESET
+============================ */
+:root {
+  --rose: #c8274a;
+  --deep-rose: #7a1028;
+  --crimson: #e63960;
+  --blush: #f7c5d0;
+  --cream: #fdf6ef;
+  --gold: #c9922a;
+  --gold-light: #f0d080;
+  --parchment: #f5ead8;
+  --navy: #0d1b2a;
+  --midnight: #060d14;
+  --indigo: #1a2744;
+  --sage: #3d6b52;
+  --forest: #1e3b2a;
+  --amber: #c87722;
+  --ivory: #fffbf5;
+  --soft-pink: #fce4ec;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Text', serif;
+  background: var(--midnight);
+  color: var(--cream);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Heart cursor */
+* { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23e63960' d='M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z'/%3E%3C/svg%3E") 12 12, auto; }
+
+/* ============================
+   GLOBAL CANVAS
+============================ */
+#global-canvas {
+  position: fixed; top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none; z-index:1;
+}
+
+/* ============================
+   FLOATING PETALS
+============================ */
+.petal {
+  position: fixed; pointer-events:none;
+  animation: petalFall linear infinite; z-index:2;
+  user-select:none;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(-40px) rotate(0deg) scale(1); opacity:1; }
+  100% { transform: translateY(105vh) rotate(720deg) scale(0.4); opacity:0; }
+}
+
+/* ============================
+   SPARKLE TRAIL
+============================ */
+.trail-sparkle {
+  position:fixed; pointer-events:none; z-index:9999;
+  animation: sparkleLife 0.9s ease forwards;
+  font-size: 14px; user-select:none;
+}
+@keyframes sparkleLife {
+  0%   { opacity:1; transform:scale(0) translateY(0); }
+  50%  { opacity:1; transform:scale(1.4) translateY(-15px); }
+  100% { opacity:0; transform:scale(0) translateY(-30px); }
+}
+
+/* ============================
+   SENDER SETUP PAGE
+============================ */
+#sender-view {
+  display:none;
+  min-height:100vh;
+  background: linear-gradient(160deg, #2a0a12 0%, #1a0508 40%, #2d1020 80%, #1a0508 100%);
+  position:relative; overflow:hidden;
+}
+#sender-view.active { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; }
+
+.sender-bg-deco {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(200,39,74,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 80% 80%, rgba(201,146,42,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 70% 20%, rgba(200,39,74,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* Art deco border frame */
+.sender-frame {
+  border: 1px solid rgba(201,146,42,0.4);
+  border-radius:4px;
+  padding: clamp(30px, 5vw, 60px) clamp(24px, 5vw, 60px);
+  max-width:560px; width:100%;
+  background: rgba(10,5,8,0.75);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(201,146,42,0.15),
+    0 0 0 8px rgba(201,146,42,0.06),
+    0 40px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(200,39,74,0.08);
+  position:relative; z-index:10;
+  animation: frameEntrance 1s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes frameEntrance {
+  from { opacity:0; transform:scale(0.8) translateY(40px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* Corner ornaments */
+.sender-frame::before, .sender-frame::after {
+  content:'✦';
+  position:absolute;
+  font-size:22px; color:rgba(201,146,42,0.6);
+}
+.sender-frame::before { top:12px; left:16px; }
+.sender-frame::after  { bottom:12px; right:16px; }
+
+.frame-corner-tr {
+  position:absolute; top:12px; right:16px;
+  font-size:22px; color:rgba(201,146,42,0.6); pointer-events:none;
+}
+.frame-corner-bl {
+  position:absolute; bottom:12px; left:16px;
+  font-size:22px; color:rgba(201,146,42,0.6); pointer-events:none;
+}
+
+/* Top emblem */
+.sender-emblem {
+  text-align:center; margin-bottom:28px;
+}
+.emblem-icon {
+  font-size:52px;
+  display:block;
+  animation: emblemPulse 2s ease infinite;
+  filter: drop-shadow(0 0 20px rgba(230,57,96,0.5));
+  margin-bottom:12px;
+}
+@keyframes emblemPulse {
+  0%,100% { transform:scale(1); }
+  50%      { transform:scale(1.08); }
+}
+.emblem-title {
+  font-family:'Playfair Display',serif;
+  font-size: clamp(1.6rem,4vw,2.4rem);
+  font-weight:700; color:var(--gold-light);
+  letter-spacing:0.04em;
+  text-shadow: 0 0 40px rgba(240,208,128,0.3);
+}
+.emblem-sub {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:1rem;
+  color:rgba(247,197,208,0.7);
+  margin-top:6px; letter-spacing:0.06em;
+}
+
+/* Divider */
+.gold-divider {
+  display:flex; align-items:center; gap:12px;
+  margin:20px 0 28px;
+}
+.gold-divider-line {
+  flex:1; height:1px;
+  background:linear-gradient(to right, transparent, rgba(201,146,42,0.5), transparent);
+}
+.gold-divider-gem { color:var(--gold); font-size:12px; }
+
+/* Input fields */
+.input-group {
+  margin-bottom:22px;
+}
+.input-label {
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:0.9rem;
+  color:rgba(201,146,42,0.8);
+  margin-bottom:8px; letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+.name-input {
+  width:100%;
+  padding:15px 22px;
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+  color:var(--cream);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(201,146,42,0.3);
+  border-bottom:2px solid rgba(201,146,42,0.5);
+  border-radius:3px 3px 0 0;
+  outline:none;
+  transition:all 0.3s ease;
+}
+.name-input::placeholder {
+  color:rgba(200,180,170,0.35);
+  font-style:italic;
+}
+.name-input:focus {
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(230,57,96,0.5);
+  border-bottom-color:var(--crimson);
+  box-shadow:0 4px 20px rgba(230,57,96,0.12);
+}
+
+/* Generate button */
+.gen-btn {
+  width:100%;
+  padding:18px 32px;
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem; font-weight:700;
+  color:var(--midnight);
+  background:linear-gradient(135deg, var(--gold-light), var(--gold), #b07a20);
+  border:none; border-radius:3px;
+  cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 8px 30px rgba(201,146,42,0.35);
+  letter-spacing:0.05em;
+  position:relative; overflow:hidden;
+}
+.gen-btn::before {
+  content:'';
+  position:absolute; top:0; left:-100%;
+  width:100%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+  transition:left 0.5s;
+}
+.gen-btn:hover::before { left:100%; }
+.gen-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 16px 45px rgba(201,146,42,0.5);
+}
+.gen-btn:active { transform:scale(0.97); }
+
+/* Link result box */
+#link-result {
+  display:none;
+  margin-top:28px;
+  padding:24px;
+  background:linear-gradient(135deg, rgba(230,57,96,0.08), rgba(201,146,42,0.04));
+  border:2px solid rgba(230,57,96,0.35);
+  border-radius:12px;
+  animation:fadeInUp 0.5s ease both;
+}
+#link-result.show { display:block; }
+
+.link-result-label {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:0.88rem;
+  color:rgba(247,197,208,0.7);
+  margin-bottom:10px; letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.link-display {
+  display:flex; gap:8px; align-items:center;
+}
+.link-text {
+  flex:1;
+  padding:12px 14px;
+  font-family:'Crimson Text',serif;
+  font-size:0.9rem; color:var(--blush);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(247,197,208,0.2);
+  border-radius:3px;
+  word-break:break-all; line-height:1.4;
+  user-select:all;
+}
+.copy-btn {
+  padding:12px 18px;
+  font-family:'Crimson Text',serif;
+  font-size:0.95rem; font-weight:600;
+  color:var(--midnight);
+  background:linear-gradient(135deg, var(--blush), #f0a0b8);
+  border:none; border-radius:3px;
+  cursor:pointer;
+  transition:all 0.2s ease;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.copy-btn:hover { transform:scale(1.05); box-shadow:0 4px 15px rgba(247,197,208,0.4); }
+.copy-btn.copied { background:linear-gradient(135deg,#80d080,#50b050); color:white; }
+
+.link-hint {
+  margin-top:14px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:0.9rem; color:rgba(200,160,150,0.6);
+  line-height:1.6; text-align:center;
+}
+
+/* Story Title */
+.story-title-section {
+  text-align:center;
+  margin:20px 0;
+  padding:16px;
+  background:rgba(230,57,96,0.08);
+  border-radius:8px;
+  border-left:4px solid var(--crimson);
+}
+
+.story-title-label {
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.85rem;
+  color:rgba(201,146,42,0.8);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:8px;
+}
+
+.story-title {
+  font-family:'Great Vibes',cursive;
+  font-size:1.8rem;
+  color:var(--gold-light);
+  text-shadow:0 2px 10px rgba(230,57,96,0.3);
+  margin:0;
+}
+
+/* QR Code Section */
+.qr-code-section {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:22px 0;
+  padding:20px;
+  background:rgba(255,255,255,0.02);
+  border:1px dashed rgba(201,146,42,0.3);
+  border-radius:10px;
+  gap:16px;
+}
+
+.qr-code-container {
+  padding:12px;
+  background:white;
+  border-radius:8px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#qrCode {
+  max-width:200px;
+  width:100%;
+}
+
+.download-qr-btn {
+  padding:12px 24px;
+  font-family:'Playfair Display',serif;
+  font-size:0.95rem;
+  font-weight:600;
+  color:white;
+  background:linear-gradient(135deg, #e63960, #c8274a);
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 4px 15px rgba(230,57,96,0.35);
+}
+
+.download-qr-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 25px rgba(230,57,96,0.5);
+}
+
+.download-qr-btn:active {
+  transform:scale(0.98);
+}
+
+.qr-hint {
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.85rem;
+  color:rgba(200,160,150,0.7);
+  text-align:center;
+  font-style:italic;
+}
+
+.chapter-preview {
+  margin-top:22px;
+  border-top:1px solid rgba(201,146,42,0.2);
+  padding-top:18px;
+}
+.preview-label {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:0.82rem;
+  color:rgba(201,146,42,0.6);
+  text-transform:uppercase; letter-spacing:0.1em;
+  text-align:center; margin-bottom:14px;
+}
+.preview-chapters {
+  display:flex; flex-wrap:wrap; gap:8px;
+  justify-content:center;
+}
+.preview-chip {
+  padding:5px 12px;
+  font-family:'Crimson Text',serif;
+  font-size:0.82rem; color:rgba(247,197,208,0.65);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(247,197,208,0.15);
+  border-radius:20px;
+}
+
+/* ============================
+   STORY VIEW
+============================ */
+#story-view {
+  display:none;
+  min-height:100vh;
+  position:relative;
+}
+#story-view.active { display:block; }
+
+/* Progress bar */
+#progress-bar {
+  position:fixed; top:0; left:0; right:0;
+  height:3px; z-index:1000;
+  background:rgba(255,255,255,0.1);
+}
+#progress-fill {
+  height:100%;
+  background:linear-gradient(to right, var(--crimson), var(--gold));
+  width:0%;
+  transition:width 0.8s ease;
+}
+
+/* Chapter dots */
+#chapter-dots {
+  position:fixed; top:14px; left:50%;
+  transform:translateX(-50%);
+  display:flex; gap:8px; z-index:1000;
+}
+.dot {
+  width:7px; height:7px; border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  transition:all 0.4s ease;
+  position:relative;
+}
+.dot.active {
+  background:var(--crimson);
+  box-shadow:0 0 10px rgba(230,57,96,0.7);
+  transform:scale(1.3);
+}
+.dot.done {
+  background:rgba(201,146,42,0.6);
+}
+
+/* Chapters container */
+.chapter {
+  display:none;
+  min-height:100vh;
+  position:relative;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  overflow:hidden;
+}
+.chapter.active { display:flex; }
+
+/* ============================
+   CH0: PROLOGUE
+============================ */
+#ch0 {
+  background: radial-gradient(ellipse at center, #0a0018 0%, #000005 100%);
+}
+
+.prologue-text {
+  text-align:center; position:relative; z-index:10;
+  max-width:600px;
+}
+.prologue-date {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:0.9rem;
+  color:rgba(201,146,42,0.6);
+  letter-spacing:0.2em; text-transform:uppercase;
+  margin-bottom:24px;
+  animation:fadeInUp 1s ease 0.5s both;
+}
+.prologue-main {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,4vw,2.2rem);
+  font-style:italic;
+  color:rgba(255,255,255,0.85);
+  line-height:1.6; margin-bottom:30px;
+  animation:fadeInUp 1s ease 1s both;
+}
+.prologue-main em {
+  color:var(--blush);
+  font-style:normal;
+}
+.prologue-hint {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:1rem;
+  color:rgba(247,197,208,0.45);
+  animation:pulseOpacity 2s ease 2s infinite;
+}
+@keyframes pulseOpacity {
+  0%,100% { opacity:0.6; transform:translateY(0); }
+  50%     { opacity:0.2; transform:translateY(6px); }
+}
+
+/* Envelope scene for ch0 */
+.envelope-scene {
+  position:relative; margin-bottom:50px; cursor:pointer;
+  animation:floatEnvelope 3s ease-in-out infinite;
+  z-index:10;
+}
+@keyframes floatEnvelope {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50%     { transform:translateY(-20px) rotate(2deg); }
+}
+.env-outer {
+  width:200px; height:140px;
+  background:linear-gradient(145deg, #2a1520, #1a0c12);
+  border:1.5px solid rgba(201,146,42,0.4);
+  border-radius:4px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(230,57,96,0.15);
+  position:relative; overflow:hidden;
+}
+.env-outer::before {
+  content:''; position:absolute;
+  top:0; left:0;
+  border-left:100px solid transparent;
+  border-right:100px solid transparent;
+  border-top:70px solid rgba(201,146,42,0.2);
+  z-index:2; transition:transform 0.6s ease;
+  transform-origin: top;
+}
+.envelope-scene:hover .env-outer::before {
+  transform: rotateX(40deg);
+}
+.env-seal {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:36px; z-index:3;
+  animation:sealPulse 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 12px rgba(230,57,96,0.6));
+}
+@keyframes sealPulse { 0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.12);} }
+.env-to {
+  position:absolute; bottom:14px; left:0; right:0;
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:1.2rem; color:rgba(201,146,42,0.7);
+  z-index:3;
+}
+.env-star-l, .env-star-r {
+  position:absolute; font-size:16px;
+  animation:starSpin 4s linear infinite;
+}
+.env-star-l { top:-20px; left:-20px; }
+.env-star-r { bottom:-20px; right:-20px; }
+@keyframes starSpin { from{transform:rotate(0)}to{transform:rotate(360deg)} }
+
+/* ============================
+   CH1: ONCE UPON A TIME
+============================ */
+#ch1 {
+  background:linear-gradient(180deg, #070310 0%, #0e0820 40%, #1a1030 100%);
+}
+
+.story-panel {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,146,42,0.2);
+  border-radius:4px;
+  padding:clamp(24px,4vw,50px);
+  max-width:640px; width:100%;
+  position:relative; z-index:10;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Gold top border gradient */
+.story-panel::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(to right, transparent, rgba(201,146,42,0.6), transparent);
+}
+
+.chapter-label {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:0.8rem;
+  color:rgba(201,146,42,0.55);
+  text-transform:uppercase; letter-spacing:0.2em;
+  margin-bottom:16px;
+}
+.chapter-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,5vw,3rem);
+  font-weight:700; font-style:italic;
+  color:var(--gold-light);
+  margin-bottom:20px;
+  line-height:1.2;
+}
+.chapter-body {
+  font-family:'Crimson Text',serif;
+  font-size:clamp(1.1rem,2vw,1.25rem);
+  color:rgba(253,246,239,0.85);
+  line-height:1.9; margin-bottom:28px;
+}
+.chapter-body em { color:var(--blush); font-style:italic; }
+.chapter-body strong { color:var(--gold-light); font-weight:600; }
+
+/* Moon scene for ch1 */
+.moon-scene {
+  position:absolute; top:20px; right:40px;
+  z-index:5; pointer-events:none;
+}
+.moon {
+  width:80px; height:80px;
+  background:radial-gradient(circle at 35% 30%, #fff9d0, #d4b840, #a08820);
+  border-radius:50%;
+  box-shadow:0 0 40px rgba(212,184,64,0.35), 0 0 80px rgba(212,184,64,0.15);
+  animation:moonGlow 4s ease-in-out infinite;
+}
+@keyframes moonGlow {
+  0%,100% { box-shadow:0 0 40px rgba(212,184,64,0.35), 0 0 80px rgba(212,184,64,0.15); }
+  50%     { box-shadow:0 0 60px rgba(212,184,64,0.5), 0 0 120px rgba(212,184,64,0.25); }
+}
+
+/* Bear scene */
+.bear-scene {
+  position:absolute; bottom:20px; left:30px;
+  font-size:clamp(40px,8vw,70px);
+  animation:bearFloat 3s ease-in-out infinite;
+  z-index:5; pointer-events:none;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+@keyframes bearFloat {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50%     { transform:translateY(-15px) rotate(5deg); }
+}
+
+/* ============================
+   CH2: WHAT ARE YOU TO ME
+============================ */
+#ch2 {
+  background:linear-gradient(160deg, #0c0505 0%, #1a0808 50%, #0c0505 100%);
+}
+
+/* Word cloud animation */
+.word-cloud {
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  pointer-events:none; z-index:3; overflow:hidden;
+}
+.float-word {
+  position:absolute;
+  font-family:'Great Vibes',cursive;
+  animation:wordFloat linear infinite;
+  opacity:0.12;
+  color:var(--blush);
+  white-space:nowrap;
+  pointer-events:none;
+}
+@keyframes wordFloat {
+  0%   { transform:translateY(0) translateX(0) rotate(var(--rot)); opacity:0; }
+  10%  { opacity:0.15; }
+  90%  { opacity:0.1; }
+  100% { transform:translateY(-100vh) translateX(var(--dx)) rotate(calc(var(--rot) + 20deg)); opacity:0; }
+}
+
+/* ============================
+   CH3: MEMORY LANE
+============================ */
+#ch3 {
+  background:linear-gradient(180deg, #0d0a05 0%, #1a1408 60%, #0d0a05 100%);
+}
+
+.polaroid-track {
+  display:flex;
+  gap:clamp(14px,3vw,28px);
+  padding:20px 10px;
+  overflow-x:auto; overflow-y:visible;
+  scrollbar-width:none;
+  max-width:100%; position:relative; z-index:10;
+  scroll-snap-type:x mandatory;
+}
+.polaroid-track::-webkit-scrollbar { display:none; }
+
+.polaroid {
+  flex-shrink:0; scroll-snap-align:center;
+  background:linear-gradient(145deg, #f5e8d0, #ede0c4);
+  padding:16px 16px 44px;
+  border-radius:3px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6), 0 5px 15px rgba(0,0,0,0.4);
+  width:clamp(160px,30vw,220px);
+  transform:rotate(var(--tilt));
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  animation:polaroidReveal 0.6s ease var(--delay) both;
+  cursor:default;
+}
+.polaroid:hover { transform:rotate(0deg) scale(1.05) translateY(-10px); z-index:20; }
+
+@keyframes polaroidReveal {
+  from { opacity:0; transform:rotate(var(--tilt)) scale(0.7) translateY(30px); }
+  to   { opacity:1; transform:rotate(var(--tilt)) scale(1) translateY(0); }
+}
+
+.polaroid-img {
+  width:100%; aspect-ratio:1;
+  display:flex; align-items:center; justify-content:center;
+  font-size:clamp(42px,8vw,68px);
+  border-radius:2px;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+.polaroid-caption {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  color:#3a2010;
+  text-align:center; line-height:1.4;
+}
+
+/* ============================
+   CH4: WRITTEN IN STARS
+============================ */
+#ch4 {
+  background:radial-gradient(ellipse at 50% 40%, #0c0520 0%, #030110 100%);
+}
+
+.stars-overlay {
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  pointer-events:none; z-index:2;
+}
+
+.star-name-display {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(3rem,10vw,7rem);
+  color:transparent;
+  background:linear-gradient(135deg, #fff8c0, var(--gold), #fff);
+  -webkit-background-clip:text; background-clip:text;
+  text-shadow:none;
+  animation:nameShimmer 3s ease-in-out infinite;
+  position:relative; z-index:10;
+  filter:drop-shadow(0 0 30px rgba(240,208,128,0.4));
+  margin-bottom:16px;
+}
+@keyframes nameShimmer {
+  0%,100% { filter:drop-shadow(0 0 30px rgba(240,208,128,0.4)); }
+  50%     { filter:drop-shadow(0 0 60px rgba(240,208,128,0.7)); }
+}
+
+.constellation-line {
+  position:absolute;
+  background:linear-gradient(to right, transparent, rgba(255,248,200,0.15), transparent);
+  height:1px;
+  pointer-events:none;
+}
+
+/* ============================
+   CH5: THE ROSE GARDEN
+============================ */
+#ch5 {
+  background:linear-gradient(180deg, #050a04 0%, #0c1408 60%, #050a04 100%);
+}
+
+.garden-scene {
+  position:relative; z-index:5;
+  width:100%; max-width:640px;
+  text-align:center;
+}
+
+.roses-row {
+  display:flex;
+  justify-content:center;
+  gap:clamp(8px,2vw,20px);
+  margin:clamp(20px,4vw,40px) 0;
+  flex-wrap:wrap;
+}
+.rose-item {
+  display:flex; flex-direction:column; align-items:center;
+  animation:roseBloom 0.6s cubic-bezier(0.34,1.56,0.64,1) var(--rd) both;
+  cursor:default;
+}
+@keyframes roseBloom {
+  from { opacity:0; transform:scale(0) translateY(20px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+.rose-emoji {
+  font-size:clamp(28px,5vw,44px);
+  display:block;
+  animation:roseSway 3s ease-in-out var(--rs) infinite;
+  filter:drop-shadow(0 6px 15px rgba(200,0,50,0.3));
+}
+@keyframes roseSway {
+  0%,100% { transform:rotate(-6deg); }
+  50%     { transform:rotate(6deg); }
+}
+.rose-word {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(0.75rem,1.8vw,1rem);
+  color:var(--blush);
+  margin-top:6px; text-align:center;
+  opacity:0.8;
+}
+
+/* ============================
+   CH6: THE LOVE LETTER
+============================ */
+#ch6 {
+  background:linear-gradient(160deg, #0d0508 0%, #180a0e 60%, #0d0508 100%);
+}
+
+.letter-paper {
+  background:linear-gradient(145deg, #fdf5e8, #f5e8d0);
+  border-radius:4px;
+  padding:clamp(28px,5vw,56px) clamp(24px,4vw,48px);
+  max-width:600px; width:100%;
+  box-shadow:0 40px 100px rgba(0,0,0,0.7), 0 0 40px rgba(201,146,42,0.1);
+  position:relative; z-index:10;
+  animation:letterUnfold 1s ease both;
+  border:1px solid rgba(180,140,90,0.3);
+}
+@keyframes letterUnfold {
+  from { opacity:0; transform:scaleY(0.3) translateY(-40px); transform-origin:top; }
+  to   { opacity:1; transform:scaleY(1) translateY(0); }
+}
+
+.letter-paper::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  background:
+    repeating-linear-gradient(transparent, transparent 31px, rgba(180,140,90,0.15) 32px);
+  border-radius:4px; pointer-events:none;
+}
+
+.letter-from {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  color:#5a3010;
+  text-align:right;
+  margin-bottom:24px;
+  position:relative; z-index:1;
+}
+.letter-dear {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(1.2rem,3vw,1.6rem);
+  color:#3a1808;
+  margin-bottom:18px;
+  position:relative; z-index:1;
+}
+.letter-body {
+  font-family:'Crimson Text',serif;
+  font-size:clamp(1.05rem,2vw,1.2rem);
+  color:#3a2010;
+  line-height:2; margin-bottom:24px;
+  position:relative; z-index:1;
+  font-style:italic;
+}
+.letter-sign {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  color:#8a2020;
+  text-align:right;
+  position:relative; z-index:1;
+}
+
+/* Wax seal */
+.wax-seal {
+  position:absolute; bottom:-20px; right:30px;
+  width:60px; height:60px;
+  background:radial-gradient(circle at 40% 35%, #cc2040, #881020);
+  border-radius:50%;
+  box-shadow:0 6px 20px rgba(200,30,60,0.4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  animation:sealGlow 2s ease-in-out infinite;
+}
+@keyframes sealGlow {
+  0%,100% { box-shadow:0 6px 20px rgba(200,30,60,0.4); }
+  50%     { box-shadow:0 6px 40px rgba(200,30,60,0.7); }
+}
+
+/* ============================
+   CH7: THE POEM
+============================ */
+#ch7 {
+  background:linear-gradient(160deg, #100510 0%, #1a0a1a 60%, #100510 100%);
+}
+
+.poem-box {
+  max-width:580px; width:100%;
+  text-align:center; position:relative; z-index:10;
+}
+.poem-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,4vw,2.5rem);
+  font-style:italic; font-weight:700;
+  color:var(--gold-light);
+  margin-bottom:28px;
+  animation:fadeInUp 1s ease both;
+}
+.poem-lines {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.4rem);
+  font-style:italic;
+  color:rgba(253,246,239,0.9);
+  line-height:2.1;
+  animation:fadeInUp 1s ease 0.3s both;
+}
+.poem-lines .poem-line {
+  display:block;
+  animation:lineReveal 0.6s ease var(--ld) both;
+}
+@keyframes lineReveal {
+  from { opacity:0; transform:translateX(-20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+.poem-lines em { color:var(--blush); }
+.poem-lines strong { color:var(--gold-light); font-weight:600; font-style:normal; }
+
+/* ============================
+   CH8: THE PROPOSAL
+============================ */
+#ch8 {
+  background:radial-gradient(ellipse at 50% 30%, #1a0515 0%, #060205 100%);
+}
+
+.proposal-stage {
+  max-width:620px; width:100%;
+  text-align:center; position:relative; z-index:10;
+}
+
+.spotlight {
+  position:absolute; top:-100px; left:50%;
+  width:300px; height:400px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse, rgba(255,200,200,0.06) 0%, transparent 70%);
+  pointer-events:none; z-index:1;
+  animation:spotlightSway 6s ease-in-out infinite;
+}
+@keyframes spotlightSway {
+  0%,100% { transform:translateX(-50%) rotate(-5deg); }
+  50%     { transform:translateX(-50%) rotate(5deg); }
+}
+
+.ring-icon {
+  font-size:clamp(50px,12vw,80px);
+  animation:ringPulse 1.8s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px rgba(230,57,96,0.6));
+  margin-bottom:16px;
+  display:block; position:relative; z-index:10;
+}
+@keyframes ringPulse {
+  0%,100% { transform:scale(1) rotate(-5deg); }
+  50%     { transform:scale(1.1) rotate(5deg); }
+}
+
+.proposal-q {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,6vw,4rem);
+  font-style:italic; font-weight:900;
+  color:var(--blush);
+  line-height:1.2; margin:16px 0 10px;
+  position:relative; z-index:10;
+  text-shadow:0 0 40px rgba(247,197,208,0.3);
+  animation:fadeInUp 1s ease 0.5s both;
+}
+.proposal-sub {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  color:rgba(247,197,208,0.6);
+  margin-bottom:36px;
+  position:relative; z-index:10;
+  animation:fadeInUp 1s ease 0.8s both;
+}
+
+/* YES/NO buttons */
+.btn-row {
+  display:flex; gap:20px;
+  justify-content:center; align-items:center;
+  flex-wrap:wrap;
+  position:relative; z-index:20;
+  animation:fadeInUp 1s ease 1.1s both;
+}
+.btn-yes {
+  padding:18px 56px;
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem; font-weight:700;
+  color:white;
+  background:linear-gradient(135deg, var(--rose), var(--deep-rose));
+  border:none; border-radius:60px;
+  cursor:pointer;
+  box-shadow:0 10px 35px rgba(200,39,74,0.5);
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative; overflow:hidden;
+}
+.btn-yes::after { content:' 💕'; }
+.btn-yes::before {
+  content:'';
+  position:absolute; top:0; left:-100%;
+  width:100%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+  transition:left 0.5s;
+}
+.btn-yes:hover::before { left:100%; }
+.btn-yes:hover { transform:scale(1.1) translateY(-5px); box-shadow:0 20px 55px rgba(200,39,74,0.65); }
+
+.btn-no {
+  padding:14px 36px;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+  color:rgba(200,180,185,0.6);
+  background:rgba(255,255,255,0.04);
+  border:1.5px solid rgba(200,180,185,0.2);
+  border-radius:60px;
+  cursor:not-allowed;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+  user-select:none; -webkit-user-select:none;
+}
+.btn-no::before { content:'🙈 '; }
+
+.no-msg {
+  margin-top:18px;
+  font-family:'Great Vibes',cursive;
+  font-size:1.4rem; color:var(--blush);
+  min-height:32px; opacity:0;
+  transition:opacity 0.4s ease;
+  position:relative; z-index:10;
+}
+.no-msg.show { opacity:1; animation:fadeInUp 0.4s ease both; }
+
+/* ============================
+   CH9: HAPPILY EVER AFTER
+============================ */
+#ch9 {
+  background:radial-gradient(ellipse at center, #0d0018 0%, #000005 100%);
+}
+
+.hea-box {
+  max-width:640px; width:100%;
+  background:rgba(255,255,255,0.97);
+  border-radius:6px;
+  padding:clamp(30px,5vw,64px);
+  text-align:center;
+  box-shadow:0 50px 120px rgba(0,0,0,0.6), 0 0 80px rgba(230,57,96,0.25);
+  border:2px solid rgba(247,197,208,0.4);
+  position:relative; z-index:10;
+  animation:heaEntrance 1.2s cubic-bezier(0.34,1.56,0.64,1) both;
+  overflow:hidden;
+}
+@keyframes heaEntrance {
+  from { opacity:0; transform:scale(0.4) rotate(-5deg); }
+  to   { opacity:1; transform:scale(1) rotate(0); }
+}
+
+.hea-box::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, var(--rose), var(--gold), var(--blush), var(--rose));
+  background-size:200% 100%;
+  animation:rainbowBar 3s linear infinite;
+}
+@keyframes rainbowBar {
+  0%{background-position:0%} 100%{background-position:200%}
+}
+
+.hea-emojis {
+  font-size:clamp(2rem,6vw,3.5rem);
+  margin-bottom:12px;
+  animation:emojiBurst 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+}
+@keyframes emojiBurst {
+  from { transform:scale(0); opacity:0; }
+  60%  { transform:scale(1.3); opacity:1; }
+  to   { transform:scale(1); opacity:1; }
+}
+
+.hea-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,8vw,5rem);
+  font-weight:900; font-style:italic;
+  background:linear-gradient(135deg, var(--rose), var(--gold), var(--deep-rose));
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(200,39,74,0.2));
+  margin-bottom:8px;
+  animation:fadeInUp 0.8s ease 0.5s both;
+}
+.hea-subtitle {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.4rem,4vw,2.2rem);
+  color:var(--deep-rose);
+  margin-bottom:22px;
+  animation:fadeInUp 0.8s ease 0.7s both;
+}
+
+.hea-divider {
+  display:flex; align-items:center; gap:12px;
+  margin:20px 0; justify-content:center;
+}
+.hea-divider-line {
+  flex:1; max-width:80px; height:1px;
+  background:linear-gradient(to right, transparent, rgba(200,39,74,0.4), transparent);
+}
+
+.hea-message {
+  font-family:'Crimson Text',serif;
+  font-style:italic;
+  font-size:clamp(1rem,2vw,1.15rem);
+  color:#4a2030;
+  line-height:1.9; margin-bottom:24px;
+  padding:20px;
+  background:linear-gradient(135deg, rgba(255,240,245,0.8), rgba(255,215,230,0.4));
+  border-radius:4px;
+  border-left:3px solid var(--rose);
+  animation:fadeInUp 0.8s ease 0.9s both;
+  text-align:left;
+}
+.hea-message strong { color:var(--rose); font-weight:600; }
+
+.hea-forever {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1.3rem,3vw,1.8rem);
+  color:var(--rose);
+  animation:fadeInUp 0.8s ease 1.1s both;
+}
+
+/* ============================
+   NAV BUTTON
+============================ */
+.nav-btn {
+  margin-top:28px;
+  padding:15px 44px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.1rem; font-weight:500;
+  color:var(--midnight);
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  border:none; border-radius:3px;
+  cursor:pointer;
+  box-shadow:0 8px 30px rgba(201,146,42,0.35);
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative; z-index:10;
+  letter-spacing:0.04em;
+}
+.nav-btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 16px 45px rgba(201,146,42,0.5);
+}
+.nav-btn:active { transform:scale(0.97); }
+.nav-btn-light {
+  background:transparent;
+  color:rgba(247,197,208,0.7);
+  border:1px solid rgba(247,197,208,0.25);
+  box-shadow:none;
+}
+.nav-btn-light:hover {
+  background:rgba(247,197,208,0.08);
+  box-shadow:0 8px 25px rgba(247,197,208,0.1);
+}
+
+/* ============================
+   CONFETTI
+============================ */
+.confetti-p {
+  position:fixed; pointer-events:none; z-index:9998;
+  animation:confettiDrop 3.5s ease-in-out forwards;
+  font-size:20px; user-select:none;
+}
+@keyframes confettiDrop {
+  0%   { opacity:1; transform:translateY(-40px) rotate(0deg) scale(1); }
+  100% { opacity:0; transform:translateY(110vh) rotate(720deg) scale(0.3); }
+}
+
+/* ============================
+   UTILITY
+============================ */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+.typewriter { overflow:hidden; }
+.typewriter-cursor {
+  display:inline-block;
+  width:2px; height:1.1em;
+  background:var(--blush);
+  margin-left:2px;
+  vertical-align:text-bottom;
+  animation:cursorBlink 1s step-end infinite;
+}
+@keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.shine-text {
+  background:linear-gradient(90deg, var(--blush), white, var(--gold-light), var(--blush));
+  background-size:300% 100%;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  animation:textShine 4s ease infinite;
+}
+@keyframes textShine {
+  0%{background-position:0%} 100%{background-position:300%}
+}
+
+/* Responsive */
+@media(max-width:480px){
+  .story-panel, .letter-paper, .hea-box { margin:10px; }
+  .btn-no { position:static !important; }
+  .polaroid { width:140px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="global-canvas"></canvas>
+
+<!-- =============================================
+     SENDER SETUP VIEW
+============================================= -->
+<div id="sender-view">
+  <div class="sender-bg-deco"></div>
+
+  <div class="sender-frame">
+    <span class="frame-corner-tr">✦</span>
+    <span class="frame-corner-bl">✦</span>
+
+    <div class="sender-emblem">
+      <span class="emblem-icon">💌</span>
+      <div class="emblem-title">Create Your Valentine Story</div>
+      <div class="emblem-sub">A personalized journey written in love</div>
+    </div>
+
+    <div class="gold-divider">
+      <div class="gold-divider-line"></div>
+      <span class="gold-divider-gem">✦</span>
+      <span class="gold-divider-gem">❤</span>
+      <span class="gold-divider-gem">✦</span>
+      <div class="gold-divider-line"></div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label" for="senderInput">Your Name (The Author of Love)</label>
+      <input type="text" class="name-input" id="senderInput"
+        placeholder="Write your name here…" maxlength="30" autocomplete="off" spellcheck="false"/>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label" for="receiverInput">Their Name (Your Valentine)</label>
+      <input type="text" class="name-input" id="receiverInput"
+        placeholder="Write their name here…" maxlength="30" autocomplete="off" spellcheck="false"/>
+    </div>
+
+    <div style="height:22px"></div>
+
+    <button class="gen-btn" onclick="generateLink()">
+      ✨ &nbsp;Craft Your Story Link &nbsp;✨
+    </button>
+
+    <div id="link-result">
+      <div class="story-title-section">
+        <div class="story-title-label">✨ Your Love Story ✨</div>
+        <h2 class="story-title" id="storyTitle">—</h2>
+      </div>
+
+      <div class="link-result-label">✦ &nbsp;Your Secret Story Link &nbsp;✦</div>
+      <div class="link-display">
+        <div class="link-text" id="generatedLink">—</div>
+        <button class="copy-btn" id="copyBtn" onclick="copyLink()">Copy 💕</button>
+      </div>
+      
+      <div class="qr-code-section">
+        <div class="qr-hint">📱 Share via QR Code</div>
+        <div class="qr-code-container">
+          <div id="qrCode"></div>
+        </div>
+        <button class="download-qr-btn" id="downloadQrBtn" onclick="downloadQR()">
+          <span>⬇️</span>
+          <span>Download QR Code</span>
+        </button>
+      </div>
+
+      <div class="link-hint">
+        Send this link or QR code to <strong id="receiverPreviewName">them</strong>.<br>
+        When they open it, a magical story written just for them will begin…
+      </div>
+    </div>
+
+    <div class="chapter-preview" id="chapterPreview" style="display:none">
+      <div class="preview-label">✦ &nbsp;Story Chapters Inside &nbsp;✦</div>
+      <div class="preview-chapters">
+        <span class="preview-chip">📜 Prologue</span>
+        <span class="preview-chip">🌙 Once Upon A Night</span>
+        <span class="preview-chip">💫 What You Mean To Me</span>
+        <span class="preview-chip">📸 Memory Lane</span>
+        <span class="preview-chip">⭐ Written In Stars</span>
+        <span class="preview-chip">🌹 The Rose Garden</span>
+        <span class="preview-chip">✉️ My Love Letter</span>
+        <span class="preview-chip">📝 A Poem For You</span>
+        <span class="preview-chip">💍 The Proposal</span>
+        <span class="preview-chip">🎊 Happily Ever After</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     STORY VIEW
+============================================= -->
+<div id="story-view">
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="chapter-dots"></div>
+
+  <!-- CH0: PROLOGUE -->
+  <div class="chapter" id="ch0">
+    <div class="prologue-text">
+      <div class="prologue-date" id="prologue-date">February 14th &nbsp;·&nbsp; A Message Arrives</div>
+
+      <div class="envelope-scene" onclick="nextChapter()">
+        <div class="env-outer">
+          <div class="env-seal">💌</div>
+          <div class="env-to" id="env-to-name">For You…</div>
+        </div>
+        <div class="env-star-l">✨</div>
+        <div class="env-star-r">✨</div>
+      </div>
+
+      <div class="prologue-main" id="prologue-main">
+        Somewhere, someone has been holding<br>
+        a secret in their heart—<br>
+        and tonight, they finally found<br>
+        the courage to say it.
+      </div>
+      <div class="prologue-hint" id="prologue-hint">↑ Click the envelope to open ↑</div>
+    </div>
+  </div>
+
+  <!-- CH1: ONCE UPON A TIME -->
+  <div class="chapter" id="ch1">
+    <div class="moon-scene">
+      <div class="moon"></div>
+    </div>
+    <div class="bear-scene">🐻</div>
+
+    <div class="story-panel">
+      <div class="chapter-label">Chapter One</div>
+      <div class="chapter-title">Once Upon A Valentine's Night…</div>
+      <div class="chapter-body" id="ch1-body">—</div>
+      <button class="nav-btn" onclick="nextChapter()">Continue the Story →</button>
+    </div>
+  </div>
+
+  <!-- CH2: WHAT YOU MEAN TO ME -->
+  <div class="chapter" id="ch2">
+    <div class="word-cloud" id="word-cloud"></div>
+
+    <div class="story-panel" style="background:rgba(0,0,0,0.6); border-color:rgba(230,57,96,0.25)">
+      <div class="chapter-label">Chapter Two</div>
+      <div class="chapter-title">What You Mean To Me…</div>
+      <div class="chapter-body" id="ch2-body">—</div>
+      <button class="nav-btn" onclick="nextChapter()">Continue the Story →</button>
+    </div>
+  </div>
+
+  <!-- CH3: MEMORY LANE -->
+  <div class="chapter" id="ch3" style="padding:20px; justify-content:center; flex-direction:column; align-items:center;">
+    <div class="story-panel" style="background:rgba(0,0,0,0.5); margin-bottom:28px; max-width:640px;">
+      <div class="chapter-label">Chapter Three</div>
+      <div class="chapter-title">Our Memory Lane…</div>
+      <div class="chapter-body" id="ch3-body">—</div>
+    </div>
+
+    <div class="polaroid-track" id="polaroid-track"></div>
+
+    <button class="nav-btn" style="margin-top:28px; position:relative; z-index:10;" onclick="nextChapter()">Continue the Story →</button>
+  </div>
+
+  <!-- CH4: WRITTEN IN STARS -->
+  <div class="chapter" id="ch4">
+    <canvas class="stars-overlay" id="ch4-stars"></canvas>
+
+    <div style="text-align:center; position:relative; z-index:10; max-width:640px; width:100%">
+      <div class="chapter-label" style="text-align:center; color:rgba(201,146,42,0.5); animation:fadeInUp 1s ease 0.3s both;">Chapter Four</div>
+      <div class="star-name-display" id="star-name" style="animation:nameShimmer 3s ease-in-out 1s infinite, fadeInUp 1s ease 0.6s both;">—</div>
+
+      <div class="story-panel" style="background:rgba(0,0,0,0.55); border-color:rgba(201,146,42,0.2); margin-top:24px;">
+        <div class="chapter-body" id="ch4-body">—</div>
+      </div>
+
+      <button class="nav-btn" style="margin-top:24px;" onclick="nextChapter()">Continue the Story →</button>
+    </div>
+  </div>
+
+  <!-- CH5: ROSE GARDEN -->
+  <div class="chapter" id="ch5">
+    <div class="garden-scene">
+      <div class="story-panel" style="background:rgba(0,0,0,0.65); border-color:rgba(180,50,50,0.3); margin-bottom:0;">
+        <div class="chapter-label">Chapter Five</div>
+        <div class="chapter-title">A Garden Bloomed For You…</div>
+        <div class="chapter-body" id="ch5-body">—</div>
+      </div>
+
+      <div class="roses-row" id="roses-row"></div>
+
+      <button class="nav-btn" onclick="nextChapter()">Continue the Story →</button>
+    </div>
+  </div>
+
+  <!-- CH6: LOVE LETTER -->
+  <div class="chapter" id="ch6">
+    <div class="letter-paper">
+      <div class="letter-from" id="letter-from">A Letter From…</div>
+      <div class="letter-dear" id="letter-dear">—</div>
+      <div class="letter-body" id="letter-body">—</div>
+      <div class="letter-sign" id="letter-sign">—</div>
+      <div class="wax-seal">❤️</div>
+    </div>
+    <button class="nav-btn nav-btn-light" style="margin-top:40px;" onclick="nextChapter()">Continue the Story →</button>
+  </div>
+
+  <!-- CH7: THE POEM -->
+  <div class="chapter" id="ch7">
+    <div class="poem-box">
+      <div class="poem-title" id="poem-title">—</div>
+      <div class="poem-lines" id="poem-lines"></div>
+      <button class="nav-btn" style="margin-top:36px;" onclick="nextChapter()">Continue the Story →</button>
+    </div>
+  </div>
+
+  <!-- CH8: THE PROPOSAL -->
+  <div class="chapter" id="ch8">
+    <canvas class="stars-overlay" id="ch8-stars"></canvas>
+    <div class="spotlight"></div>
+
+    <div class="proposal-stage">
+      <span class="ring-icon">💍</span>
+      <div class="proposal-q" id="proposal-q">—</div>
+      <div class="proposal-sub" id="proposal-sub">—</div>
+
+      <div class="btn-row">
+        <button class="btn-yes" onclick="sayYes()">Yes, of course!</button>
+        <button class="btn-no" id="btn-no"
+          onmousemove="evadeNo(event)"
+          onclick="noClick()">No thanks</button>
+      </div>
+
+      <div class="no-msg" id="no-msg"></div>
+    </div>
+  </div>
+
+  <!-- CH9: HAPPILY EVER AFTER -->
+  <div class="chapter" id="ch9">
+    <canvas class="stars-overlay" id="ch9-stars"></canvas>
+
+    <div class="hea-box">
+      <div class="hea-emojis">🎉💕🎊💝🌹🎀💖🎉</div>
+      <div class="hea-title" id="hea-title">She Said YES!</div>
+      <div class="hea-subtitle" id="hea-subtitle">—</div>
+
+      <div class="hea-divider">
+        <div class="hea-divider-line"></div>
+        <span style="font-size:24px">💖</span>
+        <span style="font-size:36px">❤️‍🔥</span>
+        <span style="font-size:24px">💖</span>
+        <div class="hea-divider-line"></div>
+      </div>
+
+      <div class="hea-message" id="hea-message">—</div>
+
+      <div class="hea-forever" id="hea-forever">—</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =============================================
+     JAVASCRIPT
+============================================= -->
+<script>
+'use strict';
+
+/* ============================================================
+   INIT — detect mode
+============================================================ */
+const params = new URLSearchParams(window.location.search);
+const SENDER = decodeURIComponent(params.get('from') || '');
+const RECEIVER = decodeURIComponent(params.get('to') || '');
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (SENDER && RECEIVER) {
+    startStory();
+  } else {
+    document.getElementById('sender-view').classList.add('active');
+    initBgCanvas();
+    spawnPetals();
+  }
+});
+
+/* ============================================================
+   SENDER PAGE
+============================================================ */
+function generateLink() {
+  const s = document.getElementById('senderInput').value.trim();
+  const r = document.getElementById('receiverInput').value.trim();
+
+  if (!s) { shake('senderInput'); return; }
+  if (!r) { shake('receiverInput'); return; }
+
+  const base = window.location.origin + window.location.pathname;
+  const link = `${base}?from=${encodeURIComponent(s)}&to=${encodeURIComponent(r)}`;
+
+  // Generate personalized story title
+  const storyTitle = generateStoryTitle(s, r);
+  document.getElementById('storyTitle').textContent = storyTitle;
+
+  document.getElementById('generatedLink').textContent = link;
+  document.getElementById('receiverPreviewName').textContent = r;
+
+  const result = document.getElementById('link-result');
+  const preview = document.getElementById('chapterPreview');
+  result.classList.add('show');
+  preview.style.display = 'block';
+
+  // Show loading state
+  const storySection = document.querySelector('.story-title-section');
+  const originalText = storySection.querySelector('.story-title');
+  const loadingIndicator = document.createElement('div');
+  loadingIndicator.id = 'story-loading';
+  loadingIndicator.style.cssText = `
+    color: rgba(200, 160, 150, 0.7);
+    font-size: 0.9rem;
+    margin-top: 10px;
+    font-style: italic;
+  `;
+  loadingIndicator.textContent = '✨ Generating your unique story...';
+  storySection.appendChild(loadingIndicator);
+
+  // Generate QR Code immediately
+  generateQRCode(link);
+
+  // Generate AI stories asynchronously
+  generateAIStories(s, r).then(stories => {
+    if (stories) {
+      storeGeneratedStories(s, r, stories);
+      if (loadingIndicator) loadingIndicator.remove();
+    } else {
+      if (loadingIndicator) {
+        loadingIndicator.textContent = '✓ Story ready! (Using default theme)';
+        setTimeout(() => loadingIndicator.remove(), 3000);
+      }
+    }
+  });
+
+  burst(document.querySelector('.gen-btn'));
+}
+
+// Generate AI-Powered Unique Stories
+async function generateAIStories(senderName, receiverName) {
+  const storyPrompts = [
+    {
+      chapter: 1,
+      prompt: `Write a romantic, poetic opening paragraph (100-150 words) for a love story between ${senderName} and ${receiverName}. Set it in a unique, magical moment. Make it feel like the beginning of their destiny. Use elegant, descriptive language. Start with something unexpected and beautiful.`
+    },
+    {
+      chapter: 2,
+      prompt: `Write a tender, intimate chapter (100-150 words) where ${senderName} discovers special qualities about ${receiverName}. Describe specific moments of connection and what made ${senderName} fall deeper. Focus on small, meaningful details.`
+    },
+    {
+      chapter: 3,
+      prompt: `Write a poetic memory chapter (100-150 words) where ${senderName} recalls precious moments with ${receiverName}. Create vivid, sensory descriptions of shared experiences - maybe under stars, or during rain, or in quiet moments. Make it nostalgic and warm.`
+    },
+    {
+      chapter: 4,
+      prompt: `Write a dreamy, magical chapter (100-150 words) about ${S} writing ${receiverName}'s name in the stars. Make it cosmic and romantic. Include constellation imagery and cosmic love metaphors. Make ${receiverName} feel like they're written into the universe itself.`
+    },
+    {
+      chapter: 5,
+      prompt: `Write a passionate chapter (100-150 words) where ${senderName} compares ${receiverName} to beautiful flowers and garden imagery. Describe ${receiverName}'s qualities poetically. Use rose, garden, and petal metaphors. Make each word a declaration of love.`
+    },
+    {
+      chapter: 6,
+      prompt: `Write a heartfelt letter chapter (100-150 words) from ${senderName} to ${receiverName}. Include specific reasons why they love them. Be sincere, vulnerable, and deeply personal. Make it feel like a real love letter they've been saving.`
+    },
+    {
+      chapter: 7,
+      prompt: `Write a poetic verse chapter (80-120 words) like a love poem from ${senderName} to ${receiverName}. Use lyrical, flowing language. Include metaphors about love, connection, and destiny. Make it hauntingly beautiful.`
+    },
+    {
+      chapter: 8,
+      prompt: `Write a moment of realization chapter (100-150 words) where ${senderName} understands that ${receiverName} is their forever person. Describe the feeling of absolute certainty in love. Make it powerful and definitive.`
+    },
+    {
+      chapter: 9,
+      prompt: `Write a romantic proposal moment chapter (100-150 words) from ${senderName} to ${receiverName}. Make it deeply personal, referencing things unique to their relationship. Include beautiful imagery and genuine emotion. Make it the most important moment of their story.`
+    },
+    {
+      chapter: 10,
+      prompt: `Write an epic, beautiful ending chapter (100-150 words) about ${senderName} and ${receiverName}'s happily ever after. Describe their future together. Include themes of eternal love, growing old together, and a love that transcends time. Make it unforgettable.`
+    }
+  ];
+
+  const stories = {};
+  
+  try {
+    for (const prompt of storyPrompts) {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 500,
+          messages: [
+            { 
+              role: "user", 
+              content: prompt.prompt 
+            }
+          ],
+        })
+      });
+
+      const data = await response.json();
+      if (data.content && data.content[0]) {
+        const text = data.content[0].text;
+        stories[`ch${prompt.chapter}`] = text;
+      }
+    }
+    
+    return stories;
+  } catch (error) {
+    console.error('Story generation error:', error);
+    return null;
+  }
+}
+
+// Store generated stories in localStorage
+function storeGeneratedStories(senderName, receiverName, stories) {
+  const key = `story_${senderName}_${receiverName}`;
+  localStorage.setItem(key, JSON.stringify(stories));
+  return key;
+}
+
+// Retrieve stored stories
+function retrieveGeneratedStories(senderName, receiverName) {
+  const key = `story_${senderName}_${receiverName}`;
+  const stored = localStorage.getItem(key);
+  return stored ? JSON.parse(stored) : null;
+}
+
+
+function generateStoryTitle(senderName, receiverName) {
+  const titleTemplates = [
+    `${senderName} & ${receiverName}'s Enchanted Love`,
+    `Our Story: ${senderName} + ${receiverName}`,
+    `The Legend of ${senderName} & ${receiverName}`,
+    `${senderName}'s Heart Chose ${receiverName}`,
+    `A Tale Written For ${receiverName}`,
+    `${senderName} & ${receiverName}: Destined`,
+    `Forever Begins with ${receiverName}`,
+    `${senderName}'s Love Letter to ${receiverName}`,
+    `Two Souls, One Story: ${senderName} & ${receiverName}`,
+    `${receiverName}, My Greatest Adventure`,
+    `A Cosmic Love: ${senderName} & ${receiverName}`,
+    `${senderName} Found ${receiverName}`,
+    `The Fairytale of ${senderName} & ${receiverName}`,
+    `Written in the Stars: ${senderName} & ${receiverName}`,
+    `${receiverName}, You Are My Magic`,
+  ];
+  
+  const hash = (senderName + receiverName).split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  return titleTemplates[hash % titleTemplates.length];
+}
+
+// Generate QR Code using reliable API
+function generateQRCode(text) {
+  const qrContainer = document.getElementById('qrCode');
+  qrContainer.innerHTML = '';
+  
+  // Use QR Server API - reliable and no dependencies
+  const encodedText = encodeURIComponent(text);
+  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodedText}`;
+  
+  const img = document.createElement('img');
+  img.src = qrApiUrl;
+  img.alt = 'QR Code';
+  img.style.cssText = 'width:200px; height:200px; border-radius:8px;';
+  img.id = 'qrImage';
+  
+  qrContainer.appendChild(img);
+}
+
+// Download QR Code
+function downloadQR() {
+  const qrImage = document.getElementById('qrImage');
+  if (!qrImage) return;
+  
+  const senderName = document.getElementById('senderInput').value.trim();
+  const receiverName = document.getElementById('receiverInput').value.trim();
+  const filename = `love-story-${senderName}-${receiverName}.png`;
+  
+  const link = document.createElement('a');
+  link.href = qrImage.src;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function copyLink() {
+  const text = document.getElementById('generatedLink').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy 💕';
+      btn.classList.remove('copied');
+    }, 2500);
+  }).catch(() => {
+    // fallback: select text
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('generatedLink'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+  });
+}
+
+function shake(id) {
+  const el = document.getElementById(id);
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = 'shake 0.4s ease';
+  el.style.borderColor = 'rgba(230,57,96,0.8)';
+  setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 600);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && document.getElementById('sender-view').classList.contains('active')) {
+    generateLink();
+  }
+});
+
+/* ============================================================
+   STORY ENGINE
+============================================================ */
+const TOTAL_CHAPTERS = 10; // ch0–ch9
+let currentChapter = 0;
+let noCount = 0;
+let noSize = 100;
+
+const NO_MSGS = [
+  'That button seems to be broken! 😄',
+  'Hmm... only YES works here 💕',
+  'Nice try, darling 😏',
+  'The NO button is having a very bad day 🌸',
+  'How unfortunate... it ran away again!',
+  'I think the universe is trying to tell you something 💫',
+  'It keeps escaping! Funny how that works... 🥺',
+  'At this point, just say YES! 💖',
+  'The NO button has officially retired 😂',
+];
+
+function capitalise(name) {
+  if (!name) return '';
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+const S = capitalise(SENDER);
+const R = capitalise(RECEIVER);
+
+function startStory() {
+  document.getElementById('story-view').classList.add('active');
+  initBgCanvas();
+  spawnPetals();
+  buildChapterDots();
+  populateContent();
+  showChapter(0);
+}
+
+function buildChapterDots() {
+  const wrap = document.getElementById('chapter-dots');
+  for (let i = 0; i < TOTAL_CHAPTERS; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.id = `dot-${i}`;
+    wrap.appendChild(d);
+  }
+}
+
+function updateProgress() {
+  const pct = ((currentChapter + 1) / TOTAL_CHAPTERS) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  for (let i = 0; i < TOTAL_CHAPTERS; i++) {
+    const d = document.getElementById(`dot-${i}`);
+    if (i < currentChapter) { d.className = 'dot done'; }
+    else if (i === currentChapter) { d.className = 'dot active'; }
+    else { d.className = 'dot'; }
+  }
+}
+
+function showChapter(idx) {
+  document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+  const ch = document.getElementById(`ch${idx}`);
+  if (ch) {
+    ch.classList.add('active');
+    currentChapter = idx;
+    updateProgress();
+    onChapterEnter(idx);
+  }
+}
+
+function nextChapter() {
+  if (currentChapter < TOTAL_CHAPTERS - 1) {
+    showChapter(currentChapter + 1);
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ============================================================
+   CONTENT POPULATION
+============================================================ */
+function populateContent() {
+  // Try to retrieve AI-generated stories
+  const aiStories = retrieveGeneratedStories(S, R);
+
+  // Prologue
+  document.getElementById('env-to-name').textContent = `For ${R}…`;
+  document.getElementById('prologue-main').innerHTML =
+    `Somewhere out there, <em>${S}</em> has been holding<br>
+     a secret in their heart — and tonight,<br>
+     they finally found the courage to say it<br>
+     to <em>${R}</em>.`;
+
+  // Ch1 - Use AI story if available, otherwise default
+  const ch1Content = aiStories?.ch1 || 
+    `Long before the stars had a name for it, and long before anyone knew what to call the feeling —
+    there was <strong>${S}</strong>, living an ordinary life in an ordinary world.<br><br>
+    And then, as if the universe had written it into the plot all along, <strong>${R}</strong> appeared.
+    Not with thunder or fanfare — but quietly, the way the most important things always do.<br><br>
+    Something shifted. The world didn't look the same after that.
+    It never would again.`;
+  document.getElementById('ch1-body').innerHTML = ch1Content;
+
+  // Ch2
+  const ch2Content = aiStories?.ch2 ||
+    `${S} started noticing things.<br><br>
+    The way <strong>${R}</strong> laughs — like it's the first time something has ever been funny.
+    The way your eyes hold a whole story in them, even when you aren't saying a word.<br><br>
+    The way you make an ordinary Tuesday feel like something worth remembering.
+    The way even silence, when shared with you, feels like music.<br><br>
+    <em>"What is this feeling?"</em> ${S} wondered. And the heart already knew.`;
+  document.getElementById('ch2-body').innerHTML = ch2Content;
+
+  // Ch3
+  const ch3Content = aiStories?.ch3 ||
+    `Close your eyes, <strong>${R}</strong>.<br><br>
+    Think of all the little moments that didn't seem important at the time —
+    but somehow became the ones you keep coming back to.
+    Those are the ones <strong>${S}</strong> has been collecting, like pressed flowers in a secret journal.`;
+  document.getElementById('ch3-body').innerHTML = ch3Content;
+
+  // Build polaroids
+  const memories = [
+    { emoji:'🌅', bg:'linear-gradient(135deg,#ff9a6c,#ffcc80)', caption:`The first hello that changed everything` },
+    { emoji:'☕', bg:'linear-gradient(135deg,#a07850,#d0a070)', caption:`Mornings that felt like forever` },
+    { emoji:'🌟', bg:'linear-gradient(135deg,#4a3080,#9060d0)', caption:`Nights under a thousand stars` },
+    { emoji:'🎵', bg:'linear-gradient(135deg,#3a6080,#60a0c0)', caption:`Songs that reminded me of you` },
+    { emoji:'🌸', bg:'linear-gradient(135deg,#c06080,#e090a0)', caption:`Spring days, ${R}'s smile` },
+    { emoji:'🍂', bg:'linear-gradient(135deg,#805020,#c07030)', caption:`Autumn walks, just us` },
+    { emoji:'🌊', bg:'linear-gradient(135deg,#204060,#3070a0)', caption:`Endless conversations` },
+    { emoji:'💫', bg:'linear-gradient(135deg,#202040,#403080)', caption:`Wishes I made for ${R}` },
+  ];
+  const tilts = [-4,-2,3,-3,4,-1,2,-4];
+  const delays = [0,.1,.2,.3,.4,.5,.6,.7];
+  const swayDelays = [0,.4,.8,1.2,1.6,2,2.4,2.8];
+  const track = document.getElementById('polaroid-track');
+  memories.forEach((m,i) => {
+    const p = document.createElement('div');
+    p.className = 'polaroid';
+    p.style.cssText = `--tilt:${tilts[i]}deg; --delay:${delays[i]}s;`;
+    p.innerHTML = `
+      <div class="polaroid-img" style="background:${m.bg}">
+        <span style="filter:drop-shadow(2px 2px 8px rgba(0,0,0,0.3))">${m.emoji}</span>
+      </div>
+      <div class="polaroid-caption" style="--rs:${swayDelays[i]}s">${m.caption}</div>`;
+    track.appendChild(p);
+  });
+
+  // Ch4 (stars)
+  document.getElementById('star-name').textContent = R;
+  const ch4Content = aiStories?.ch4 ||
+    `Look up, <strong>${R}</strong>.<br><br>
+    Do you see them? Every star in the sky tonight has been listening to <strong>${S}</strong>
+    whisper your name. They've heard it so many times, they've started to spell it out —
+    one constellation at a time.<br><br>
+    <em>"${R}"</em> — a name the universe never forgets.`;
+  document.getElementById('ch4-body').innerHTML = ch4Content;
+
+  // Ch5 (roses)
+  const ch5Content = aiStories?.ch5 ||
+    `If ${S} could plant a garden for you, ${R}, it would bloom with every word
+    that has ever been too shy to be spoken out loud.
+    Each rose a different truth — each petal a different reason why.`;
+  document.getElementById('ch5-body').innerHTML = ch5Content;
+
+  const roseData = [
+    ['🌹','Beautiful'],['🌷','Radiant'],['💐','Magical'],['🌺','Unique'],
+    ['🌸','Kind'],['🏵️','Rare'],['🌻','Joyful'],['💮','Precious'],
+    ['🪷','Wonderful'],['🌼','Perfect'],
+  ];
+  const roseDelays = [0,.15,.3,.45,.6,.75,.9,1.05,1.2,1.35];
+  const roseSways = [0,.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7];
+  const row = document.getElementById('roses-row');
+  roseData.forEach(([em,word],i) => {
+    row.innerHTML += `
+      <div class="rose-item" style="--rd:${roseDelays[i]}s">
+        <span class="rose-emoji" style="--rs:${roseSways[i]}s">${em}</span>
+        <span class="rose-word">${word}</span>
+      </div>`;
+  });
+
+  // Ch6 (letter)
+  document.getElementById('letter-from').textContent = S;
+  document.getElementById('letter-dear').textContent = `My dearest ${R},`;
+  const ch6Content = aiStories?.ch6 ||
+    `There are things I have wanted to say for a long time now — words that lived in my chest
+    like a secret too beautiful and too terrifying to let out.<br><br>
+    But today, I am braver than I have ever been. Today, the fear is smaller than the love.<br><br>
+    So here it is, written in ink and sealed with everything I feel: you are, without question,
+    the most extraordinary person I have ever had the privilege of knowing.
+    You do not even realise what you are. But I do. I see it every single time.<br><br>
+    You are the reason ordinary days become worth remembering.
+    You are the answer to questions I did not even know I was asking.<br><br>
+    And today — on Valentine's Day — I needed you to know that.`;
+  document.getElementById('letter-body').innerHTML = ch6Content;
+  document.getElementById('letter-sign').textContent = `Forever yours, ${S}`;
+
+  // Ch7 (poem)
+  document.getElementById('poem-title').textContent = `A Poem Written Only For ${R}`;
+  
+  // Use AI poem if available, split by newlines
+  let poemLines = [];
+  if (aiStories?.ch7) {
+    poemLines = aiStories.ch7.split('\n').filter(line => line.trim());
+  } else {
+    poemLines = [
+      `If I could hold the world in my two hands,`,
+      `I'd set it down to hold you instead —`,
+      `For all the wonders on all the lands`,
+      `Are less than what you make me feel.`,
+      ``,
+      `<em>${R}</em>, your name is a song`,
+      `that my heart hums on its own,`,
+      `And the days feel light, not long,`,
+      `Every time I'm not alone.`,
+      ``,
+      `<strong>${S}</strong> has loved you in a hundred quiet ways —`,
+      `In glances across a crowded room,`,
+      `In prayers for you on ordinary days,`,
+      `In hoping you'd arrive, and soon.`,
+      ``,
+      `So here, beneath these Valentine skies,`,
+      `One truth is all I have to give —`,
+      `You are the light behind my eyes,`,
+      `The reason that I want to live.`,
+    ];
+  }
+  const linesEl = document.getElementById('poem-lines');
+  poemLines.forEach((line, i) => {
+    const span = document.createElement('span');
+    span.className = 'poem-line';
+    span.style.setProperty('--ld', `${i * 0.12}s`);
+    if (!line || line.trim() === '') {
+      span.innerHTML = '<br>';
+    } else {
+      span.innerHTML = line;
+    }
+    linesEl.appendChild(span);
+  });
+
+  // Ch8 (proposal)
+  document.getElementById('proposal-q').textContent = `${R}…`;
+  const ch8Content = aiStories?.ch8 || 
+    `Will you be <strong style="color:var(--blush)">${S}'s</strong> Valentine?`;
+  document.getElementById('proposal-sub').innerHTML = ch8Content;
+
+  // Ch9 (yes)
+  document.getElementById('hea-title').textContent = `${R} Said YES! 🌹`;
+  document.getElementById('hea-subtitle').textContent =
+    `${S} is the happiest person alive right now…`;
+  const ch9Content = aiStories?.ch9 ||
+    `<em>My dearest <strong>${R}</strong>,</em><br><br>
+    From this Valentine's Day forward, every sunrise will remind <strong>${S}</strong>
+    of your smile, and every heartbeat will carry your name as its favourite song.<br><br>
+    You said <em>yes</em> — and with that one word, you gave me the entire universe.
+    I promise to love you through every season, every silence, every storm,
+    and every golden morning in between.<br><br>
+    You are my Valentine. Today, tomorrow, and in every lifetime the stars will allow.`;
+  document.getElementById('hea-message').innerHTML = ch9Content;
+  document.getElementById('hea-forever').textContent =
+    `Forever & always, ${S} 🌹`;
+}
+
+/* ============================================================
+   NO BUTTON LOGIC
+============================================================ */
+function evadeNo(e) {
+  const btn = document.getElementById('btn-no');
+  const rect = btn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = e.clientX - cx;
+  const dy = e.clientY - cy;
+  const dist = Math.sqrt(dx*dx + dy*dy);
+
+  if (dist < 130) {
+    const pushX = -dx * 3.5 + (Math.random()-0.5)*120;
+    const pushY = -dy * 3.5 + (Math.random()-0.5)*120;
+    let nx = rect.left + pushX;
+    let ny = rect.top  + pushY;
+    nx = Math.max(10, Math.min(window.innerWidth  - rect.width  - 10, nx));
+    ny = Math.max(10, Math.min(window.innerHeight - rect.height - 10, ny));
+
+    btn.style.position = 'fixed';
+    btn.style.left = nx + 'px';
+    btn.style.top  = ny + 'px';
+    btn.style.transition = 'left 0.18s ease, top 0.18s ease, transform 0.18s ease';
+    btn.style.zIndex = 200;
+  }
+}
+
+function noClick() {
+  noCount++;
+  noSize = Math.max(30, noSize - 18);
+  const btn = document.getElementById('btn-no');
+  btn.style.transform = `scale(${noSize/100})`;
+  const msgEl = document.getElementById('no-msg');
+  msgEl.textContent = NO_MSGS[Math.min(noCount-1, NO_MSGS.length-1)];
+  msgEl.className = 'no-msg show';
+  if (noCount >= 6) { btn.style.display = 'none'; }
+}
+
+function sayYes() {
+  nextChapter();
+}
+
+/* ============================================================
+   BACKGROUND CANVAS — Global Hearts
+============================================================ */
+function initBgCanvas() {
+  const canvas = document.getElementById('global-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const hearts = Array.from({length:20}, () => ({
+    x: Math.random()*1000, y: Math.random()*800,
+    size: 8+Math.random()*18,
+    vx: (Math.random()-.5)*.6,
+    vy: -(0.4+Math.random()*0.8),
+    opacity: 0.06+Math.random()*0.12,
+    rotation: Math.random()*Math.PI*2,
+    rSpeed: (Math.random()-.5)*.02,
+    hue: 330+Math.random()*40
+  }));
+
+  function drawHeart(ctx,x,y,s,rot,alpha,hue) {
+    ctx.save();
+    ctx.translate(x,y); ctx.rotate(rot);
+    ctx.globalAlpha=alpha;
+    ctx.fillStyle=`hsl(${hue},70%,60%)`;
+    ctx.beginPath();
+    ctx.moveTo(0,-s*.5);
+    ctx.bezierCurveTo(s*.5,-s,s,-s*.3,s*.5,s*.2);
+    ctx.bezierCurveTo(s*.2,s*.6,0,s,0,s);
+    ctx.bezierCurveTo(0,s,-s*.2,s*.6,-s*.5,s*.2);
+    ctx.bezierCurveTo(-s,-s*.3,-s*.5,-s,0,-s*.5);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    hearts.forEach(h=>{
+      h.x+=h.vx; h.y+=h.vy; h.rotation+=h.rSpeed;
+      if(h.y<-40) { h.y=H+20; h.x=Math.random()*W; }
+      drawHeart(ctx,h.x,h.y,h.size,h.rotation,h.opacity,h.hue);
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ============================================================
+   STARS CANVAS
+============================================================ */
+function initStarsCanvas(id) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W,H;
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  resize();
+  window.addEventListener('resize',resize);
+
+  const stars=Array.from({length:180},()=>({
+    x:Math.random()*2000, y:Math.random()*1200,
+    r:.4+Math.random()*2,
+    baseAlpha:.2+Math.random()*.8,
+    phase:Math.random()*Math.PI*2,
+    speed:.003+Math.random()*.01,
+    hue:40+Math.random()*280
+  }));
+
+  let t=0;
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    t+=.016;
+    stars.forEach(s=>{
+      const a=s.baseAlpha*(0.4+0.6*Math.sin(t*s.speed*60+s.phase));
+      ctx.save();
+      ctx.globalAlpha=a;
+      ctx.fillStyle=`hsl(${s.hue},60%,90%)`;
+      ctx.shadowColor=`hsl(${s.hue},80%,80%)`;
+      ctx.shadowBlur=s.r*4;
+      ctx.beginPath();
+      ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(loop);
+  })();
+
+  // Shooting stars
+  const parent=canvas.parentElement;
+  setInterval(()=>{
+    const el=document.createElement('div');
+    el.style.cssText=`position:fixed;pointer-events:none;z-index:4;
+      left:${Math.random()*60}vw;top:${Math.random()*40}vh;
+      width:${100+Math.random()*100}px;height:1.5px;
+      background:linear-gradient(to right,transparent,rgba(255,255,200,.8),transparent);
+      animation:shoot 2s linear forwards;border-radius:99px;`;
+    parent.appendChild(el);
+    setTimeout(()=>el.remove(),2500);
+  },5000+Math.random()*3000);
+}
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+@keyframes shoot{
+  0%{opacity:1;transform:translateX(0) translateY(0) rotate(-25deg);}
+  100%{opacity:0;transform:translateX(500px) translateY(180px) rotate(-25deg);}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+</style>`);
+
+/* ============================================================
+   PETALS
+============================================================ */
+function spawnPetals() {
+  const emojis=['🌸','🌺','❤️','💕','✨','💫','🌷','💝','🌹'];
+  function spawn(){
+    const el=document.createElement('div');
+    el.className='petal';
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;
+      animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*4}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 18000);
+  }
+  for(let i=0;i<15;i++) setTimeout(spawn, i*400);
+  setInterval(()=>spawn(), 1800);
+}
+
+/* ============================================================
+   SPARKLE TRAIL
+============================================================ */
+document.addEventListener('mousemove', (e)=>{
+  if (Math.random()>.94){
+    const el=document.createElement('div');
+    el.className='trail-sparkle';
+    el.textContent=['✨','💫','⭐','🌟','💕'][Math.floor(Math.random()*5)];
+    el.style.left=(e.clientX-8)+'px';
+    el.style.top=(e.clientY-8)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),900);
+  }
+});
+
+/* ============================================================
+   CHAPTER ENTER HOOKS (single authoritative function)
+============================================================ */
+function onChapterEnter(idx){
+  if(idx===2)  spawnWordCloud();
+  if(idx===4)  initStarsCanvas('ch4-stars');
+  if(idx===8)  initStarsCanvas('ch8-stars');
+  if(idx===9)  { initStarsCanvas('ch9-stars'); fireworksBurst(); heartRain(); }
+}
+
+function spawnWordCloud(){
+  const cloud=document.getElementById('word-cloud');
+  if(!cloud||cloud.children.length>0) return;
+  const words=['Beautiful','Radiant','Magical','Extraordinary','Wonderful','Precious','Irreplaceable',
+    'Breathtaking','Luminous','Enchanting','Unforgettable','Captivating','Dazzling',
+    'Remarkable','Splendid','Exquisite','Glorious','Heavenly','Sublime','Divine'];
+  words.forEach((w,i)=>{
+    const el=document.createElement('div');
+    el.className='float-word';
+    const sz=1.2+Math.random()*2.5;
+    const dx=(Math.random()-.5)*200+'px';
+    const rot=(Math.random()-.5)*40+'deg';
+    el.style.cssText=`left:${Math.random()*90}%;top:${80+Math.random()*30}%;
+      font-size:${sz}rem;--dx:${dx};--rot:${rot};
+      animation-duration:${8+Math.random()*12}s;animation-delay:${i*.3}s;opacity:.12;`;
+    el.textContent=w;
+    cloud.appendChild(el);
+  });
+}
+
+/* ============================================================
+   FIREWORKS
+============================================================ */
+function fireworksBurst(){
+  const emojis=['💕','🌸','💝','🎊','✨','💖','🌹','💗','🎀','💘','⭐','🌟'];
+  for(let wave=0;wave<3;wave++){
+    setTimeout(()=>{
+      for(let i=0;i<40;i++){
+        setTimeout(()=>{
+          const el=document.createElement('div');
+          el.className='confetti-p';
+          el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+          el.style.cssText=`left:${5+Math.random()*90}vw;top:-30px;
+            font-size:${16+Math.random()*18}px;
+            animation-duration:${2.5+Math.random()*2}s;
+            animation-delay:${Math.random()*1.5}s;`;
+          document.body.appendChild(el);
+          setTimeout(()=>el.remove(),6000);
+        },i*60);
+      }
+    },wave*1500);
+  }
+}
+
+function heartRain(){
+  let n=0;
+  const iv=setInterval(()=>{
+    const el=document.createElement('div');
+    el.className='petal';
+    el.textContent=['💕','💖','💗','💝','❤️','🌹','💘'][Math.floor(Math.random()*7)];
+    el.style.cssText=`left:${Math.random()*100}vw;font-size:${18+Math.random()*22}px;
+      animation-duration:${3+Math.random()*4}s;`;
+    document.body.appendChild(el);
+    if(++n>80) clearInterval(iv);
+  },180);
+}
+
+/* burst effect on button */
+function burst(el){
+  const rect=el.getBoundingClientRect();
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div');
+    p.className='trail-sparkle';
+    const angle=i/12*Math.PI*2;
+    const r=40+Math.random()*60;
+    p.style.left=(rect.left+rect.width/2+Math.cos(angle)*r)+'px';
+    p.style.top=(rect.top+rect.height/2+Math.sin(angle)*r)+'px';
+    p.textContent=['✨','💫','💕','🌟'][Math.floor(Math.random()*4)];
+    p.style.fontSize='16px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),900);
+  }
+}
+</script>
+</body>
+</html>
